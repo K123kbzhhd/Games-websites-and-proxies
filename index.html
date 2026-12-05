@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games and Websites</title>
+<style>
+  body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 sans-serif; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<h1>Games and Websites</h1>
+<pre id="content">Loading…</pre>
+<script>
+  fetch("./LINKS")
+    .then(response => {
+      if (!response.ok) throw new Error(`Could not load LINKS (${response.status})`);
+      return response.text();
+    })
+    .then(text => { document.getElementById("content").textContent = text; })
+    .catch(error => { document.getElementById("content").textContent = error.message; });
+</script>
+</html>
